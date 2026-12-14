@@ -85,6 +85,70 @@
     .santa{font-size:58px;bottom:12px}
     .subtitle{margin-bottom:8px}
   }
+
+  /* Mobile layout refinement: keep the card, tree and controls inside the page */
+  @media (max-width:700px) {
+    html, body { width:100%; }
+    body { overflow-x:hidden; }
+    .page {
+      width:100%;
+      min-height:100svh;
+      padding:16px 14px 78px;
+    }
+    .eyebrow { font-size:9px; margin:2px 0 7px; }
+    h1 { font-size:clamp(1.65rem,7vw,2.35rem); }
+    .subtitle { font-size:12px; margin:7px 0 10px; }
+    .scene {
+      width:100%;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .card-area { order:1; width:100%; padding:4px 0 0; }
+    .card {
+      width:min(100%,420px);
+      min-height:0;
+      height:clamp(330px, 92vw, 390px);
+      margin:0 auto;
+    }
+    .card-front { padding:24px 18px; }
+    .seal { width:54px; height:54px; font-size:28px; margin-bottom:15px; }
+    .front-small { font-size:9px; letter-spacing:.22em; }
+    .front-title { font-size:clamp(2rem,8vw,2.8rem); margin:13px 0 10px; }
+    .tap { font-size:10px; }
+    .card-inside { padding:25px 20px; }
+    .inside-snow { font-size:21px; }
+    .inside-title { font-size:clamp(1.65rem,7vw,2.25rem); margin:9px 0; }
+    .message { max-width:100%; font-size:14px; line-height:1.55; margin:7px auto 10px; }
+    .signature { font-size:9px; letter-spacing:.14em; }
+    .tree-wrap {
+      order:2;
+      width:100%;
+      height:255px;
+      margin:0;
+      overflow:hidden;
+    }
+    .tree { transform:scale(.58); transform-origin:center center; }
+    .controls {
+      width:100%;
+      gap:9px;
+      margin:8px 0 0;
+    }
+    button { padding:12px 15px; font-size:10px; }
+    .name-box { width:100%; justify-content:center; gap:8px; margin-top:12px; }
+    .name-box input { width:min(48%,190px); max-width:none; padding:11px 13px; }
+    .footer { margin-top:15px; font-size:9px; }
+    .santa { font-size:42px; bottom:3px; right:-100px; }
+  }
+  @media (max-width:380px) {
+    .card { height:350px; }
+    .card-inside { padding:20px 15px; }
+    .message { font-size:13px; line-height:1.48; }
+    .controls button { padding:11px 12px; font-size:9px; }
+    .tree-wrap { height:230px; }
+    .tree { transform:scale(.52); }
+  }
+
   @media(prefers-reduced-motion:reduce) { *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important} }
 </style>
 </head>
